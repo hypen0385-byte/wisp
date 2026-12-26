@@ -2,7 +2,7 @@
 from __future__ import annotations
 import json, os, pathlib, re, shlex, shutil, struct, subprocess, tempfile, time, uuid
 P=pathlib.Path
-VERSION="1.0.0-beta.1"
+VERSION="1.0.0-beta.2"
 DATA=P(os.environ.get("WISP5_DATA",str(P.home()/".local/share/wisp5")))
 LEGACY=P.home()/".local/share/wisp"
 MIN_FREE=2*1024**3

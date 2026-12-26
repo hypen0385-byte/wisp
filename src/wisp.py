@@ -1188,7 +1188,7 @@ class App:
             except Exception as exc:self.events.put(("probe",str(exc)))
         threading.Thread(target=work,daemon=True).start()
     def install_help(self):
-        messagebox.showinfo("설치 안내","Mint/Ubuntu에서 누락된 구성만 설치하세요.\n예: sudo apt install wine winetricks python3-tk\nWisp는 자동 sudo를 하지 않습니다.\nBottles/Lutris/Steam은 별도 설치 및 설정 필요.\n환경에 맞는 엔진 설치 후 다시 검사하세요.",parent=self.r)
+        messagebox.showinfo("설치 안내","배포판에 맞는 누락된 구성만 설치하세요.\nDebian/Ubuntu/Mint: sudo apt install wine python3-tk xdg-utils\nFedora: sudo dnf install wine python3-tkinter xdg-utils\nArch/Manjaro: sudo pacman -S wine tk python xdg-utils\n그 외: 배포판의 Wine 및 Python Tk 패키지를 확인하세요.\nWisp는 자동 sudo를 하지 않습니다.\nBottles/Lutris/Steam은 별도 설치 및 설정 필요.\n환경에 맞는 엔진 설치 후 다시 검사하세요.",parent=self.r)
     def export(self):
         path=filedialog.asksaveasfilename(defaultextension=".json",initialfile="wisp5-library-backup.json",filetypes=[("JSON","*.json")])
         if path:

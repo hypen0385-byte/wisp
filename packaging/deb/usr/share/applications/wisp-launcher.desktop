@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Wisp Launcher 1.0.0-beta.1
+Name=Wisp Launcher 1.0.0-beta.2
 Comment=Windows games and Linux package launcher
 Exec=wisp-launcher -- %F
 Icon=wisp-launcher

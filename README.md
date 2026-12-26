@@ -7,25 +7,23 @@ and separate compatibility environments. Whisper is its local PE analysis,
 engine comparison, and diagnostic layer. It is not a native Windows-to-Linux
 binary converter or a replacement for Wine.
 
-**First public beta: v1.0.0-beta.1**, based on development build 5.7.3.
+**Public beta: v1.0.0-beta.2**, based on development build 5.7.3.
 
 ## Install
 
-Target tested environment: Linux Mint 22.3 x86-64, system Wine 9, with optional
-locally installed compatible runners. Other distributions and systems are
-not yet verified. Python 3.10+, Python Tk and xdg-utils are required. Wine
-and optional Winetricks are separate dependencies; they are not bundled.
+Download your package from [Releases](https://github.com/hypen0385-byte/wisp/releases/tag/v1.0.0-beta.2). Verify its integrity with the downloaded `SHA256SUMS`: `sha256sum -c SHA256SUMS --ignore-missing`.
 
-1. Download the Debian package and SHA256SUMS from Releases.
-2. Verify the package in the download directory with
-   `sha256sum -c SHA256SUMS --ignore-missing`.
-3. Install via your package manager (e.g. `sudo apt install ./wisp-launcher_1.0.0.beta.1_all.deb`).
-4. Open Wisp Launcher from the applications menu or run `wisp-launcher`.
-5. Register an EXE, select an installed Wine runner, and explicitly approve execution.
+| Distribution | Package / installation |
+| --- | --- |
+| Linux Mint, Ubuntu, Debian, Pop!_OS, Zorin OS | [DEB](https://github.com/hypen0385-byte/wisp/releases/download/v1.0.0-beta.2/wisp-launcher_1.0.0.beta.2_all.deb): `sudo apt install ./wisp-launcher_1.0.0.beta.2_all.deb` |
+| Fedora | [RPM](https://github.com/hypen0385-byte/wisp/releases/download/v1.0.0-beta.2/wisp-launcher-1.0.0-0.2.beta.noarch.rpm): `sudo dnf install ./wisp-launcher-1.0.0-0.2.beta.noarch.rpm` |
+| Arch Linux, Manjaro, EndeavourOS | [Arch package](https://github.com/hypen0385-byte/wisp/releases/download/v1.0.0-beta.2/wisp-launcher-1.0.0beta2-1-any.pkg.tar.zst): `sudo pacman -U ./wisp-launcher-1.0.0beta2-1-any.pkg.tar.zst` |
+| Other desktop Linux (including openSUSE) | [Portable archive](https://github.com/hypen0385-byte/wisp/releases/download/v1.0.0-beta.2/wisp-1.0.0-beta.2-portable.tar.gz), extract and run `./wisp` |
 
-Alternatively, after installing the required dependencies, run
-`python3 src/wisp.py` from the source directory or `./scripts/install.sh` for a per-user
-installation (no sudo). Wisp does not automatically install system packages.
+After native package installation, run `wisp-launcher` or open Wisp from the applications menu. For portable builds, install Python 3.10+, Tkinter and xdg-utils via your distribution's package manager first. Run `./wisp` from the extracted folder or `./install.sh` for a per-user installation (no sudo); launch with `~/.local/bin/wisp5`. Wine is required separately to execute EXE/MSI files; it is not bundled. Wisp's own Python code is architecture-independent, but Windows runtime compatibility depends on the local Wine engine and architecture.
+
+**Test scope:** Linux Mint 22.3 x86-64 is the development/GUI test environment. Fedora and Arch package metadata and extracted payloads are checked on Mint; native install and Wine testing on those distributions are not yet verified. DEB inspection within Wisp requires dpkg tools, not available by default on RPM/Arch systems.
+
 Local app metadata remains in `~/.local/share/wisp5`; a public beta and an
 older development build share that default location, so do not run both simultaneously.
 
@@ -81,8 +79,7 @@ Repository layout:
 - `docs/`: development history and verification notes.
 
 Additional QA scripts use disposable fixtures; real Wine integration tests
-need an installed runner and sufficient available memory. Build a Debian
-package with `./scripts/build-deb.sh`. See [development history](docs/DEVELOPMENT.md)
+need an installed runner and sufficient available memory. Build packages with `./scripts/build-deb.sh`, `./scripts/build-rpm.sh`, `./scripts/build-arch.sh` (requires makepkg), or `./scripts/build-portable.sh`. See [development history](docs/DEVELOPMENT.md)
 for the detailed verification and limitations.
 
 Report beta bugs using GitHub Issues. Include the Linux distribution, Wisp
@@ -97,17 +94,20 @@ Wisp는 Linux에서 Windows 애플리케이션을 보다 편리하게 실행할 
 Whisper는 실행 파일의 구조와 호환성 정보를 분석하여 적합한 환경 선택을
 지원하는 기능입니다.
 
-현재 버전은 **1.0.0-beta.1 공개 베타**입니다. Linux Mint 22.3 x86-64
+현재 버전은 **1.0.0-beta.2 공개 베타**입니다. Linux Mint 22.3 x86-64
 환경에서 실제 프로그램을 대상으로 검증하였으나, 모든 Windows 프로그램의
 호환성을 보장하지는 않습니다.
 
 ### 설치 방법
 
-1. [Releases](https://github.com/hypen0385-byte/wisp/releases/tag/v1.0.0-beta.1)에서
-   DEB 설치 파일과 SHA256SUMS를 다운로드해 주십시오.
-2. 체크섬을 확인한 후 Linux 패키지 관리자를 통해 DEB 파일을 설치해 주십시오.
-3. Wine이 설치된 환경에서 Wisp를 실행하고, 신뢰할 수 있는 EXE/MSI 파일을
-   등록한 뒤 실행 여부를 확인해 주십시오.
+[Releases](https://github.com/hypen0385-byte/wisp/releases/tag/v1.0.0-beta.2)에서 해당 배포판용 파일과 SHA256SUMS를 다운로드해 주십시오.
+
+- Mint / Ubuntu / Debian / Pop!_OS / Zorin OS: `sudo apt install ./wisp-launcher_1.0.0.beta.2_all.deb`
+- Fedora: `sudo dnf install ./wisp-launcher-1.0.0-0.2.beta.noarch.rpm`
+- Arch / Manjaro / EndeavourOS: `sudo pacman -U ./wisp-launcher-1.0.0beta2-1-any.pkg.tar.zst`
+- 기타 Linux (openSUSE 등): Portable 압축 파일을 해제한 후 `./wisp`를 실행해 주십시오. Python 3.10 이상, Tkinter 및 xdg-utils가 필요합니다.
+
+패키지를 설치한 경우 프로그램 메뉴에서 Wisp를 선택하거나 `wisp-launcher` 명령으로 실행하실 수 있습니다. Wine은 별도로 설치해 주십시오. Fedora 및 Arch의 실제 배포판 설치·Wine 실행은 아직 검증되지 않았습니다.
 
 Wisp는 보안 샌드박스나 독립적인 Windows 실행 시스템이 아닙니다.
 출처를 확인할 수 없는 파일은 실행하지 않는 것을 권장합니다.

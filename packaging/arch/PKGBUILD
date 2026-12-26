@@ -1,0 +1,21 @@
+pkgname=wisp-launcher
+pkgver=1.0.0beta2
+pkgrel=1
+pkgdesc='Lightweight Windows compatibility launcher for Linux'
+arch=('any')
+url='https://github.com/hypen0385-byte/wisp'
+license=('MIT')
+depends=('python>=3.10' 'tk' 'xdg-utils')
+optdepends=('wine: run Windows applications' 'winetricks: optional runtime repair')
+options=('!strip' '!debug')
+source=('wisp-1.0.0-beta.2-portable.tar.gz')
+sha256sums=('SKIP') # build script substitutes the actual archive checksum before makepkg
+package() {
+    cd "$srcdir/wisp-1.0.0-beta.2"
+    install -d "$pkgdir/usr/share/wisp-launcher"
+    install -m644 src/*.py README.md "$pkgdir/usr/share/wisp-launcher/"
+    install -Dm755 packaging/deb/usr/bin/wisp-launcher "$pkgdir/usr/bin/wisp-launcher"
+    install -Dm644 packaging/deb/usr/share/applications/wisp-launcher.desktop "$pkgdir/usr/share/applications/wisp-launcher.desktop"
+    install -Dm644 src/wisp.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/wisp-launcher.svg"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -9,3 +9,6 @@ library.json
 prefixes/
 registry-backups/
 .env
+
+*.rpm
+*.pkg.tar.zst
