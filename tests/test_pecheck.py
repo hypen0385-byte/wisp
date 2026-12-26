@@ -106,10 +106,10 @@ class PETests(unittest.TestCase):
     def test_cli_json_does_not_register_or_run(self):
         self.path.write_bytes(fixture())
         env=dict(os.environ,WISP5_DATA=str(self.path.parent/"library"))
-        ret=subprocess.run([sys.executable,"wisp.py","--inspect",str(self.path)],env=env,capture_output=True,text=True,timeout=5)
+        ret=subprocess.run([sys.executable,"src/wisp.py","--inspect",str(self.path)],env=env,capture_output=True,text=True,timeout=5)
         self.assertEqual(ret.returncode,0,ret.stderr)
         self.assertEqual(json.loads(ret.stdout)["architecture"],"x64")
         self.assertFalse((self.path.parent/"library").exists())
         self.path.write_bytes(b"invalid")
-        ret=subprocess.run([sys.executable,"wisp.py","--inspect",str(self.path)],env=env,capture_output=True,text=True,timeout=5)
+        ret=subprocess.run([sys.executable,"src/wisp.py","--inspect",str(self.path)],env=env,capture_output=True,text=True,timeout=5)
         self.assertEqual(ret.returncode,1,ret.stderr)

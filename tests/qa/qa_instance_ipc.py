@@ -13,7 +13,7 @@ def main():
         env=dict(os.environ,WISP5_DATA=str(data),PYTHONDONTWRITEBYTECODE="1")
         log=d/"gui.log"
         with log.open("w") as out:
-            p=subprocess.Popen([sys.executable,"wisp.py"],env=env,stdout=out,stderr=subprocess.STDOUT)
+            p=subprocess.Popen([sys.executable,"src/wisp.py"],env=env,stdout=out,stderr=subprocess.STDOUT)
             try:
                 last=None
                 for _ in range(4):
@@ -24,12 +24,12 @@ def main():
                     except ValueError as exc:last=exc;time.sleep(.2)
                 else:raise AssertionError(f"primary GUI not ready: {last}; {log.read_text()}")
                 # Same invocation as the desktop MIME handler; second process exits.
-                q=subprocess.run([sys.executable,"wisp.py","--",str(py),str(exe)],env=env,capture_output=True,text=True,timeout=15)
+                q=subprocess.run([sys.executable,"src/wisp.py","--",str(py),str(exe)],env=env,capture_output=True,text=True,timeout=15)
                 assert q.returncode==0,(q.returncode,q.stderr,log.read_text())
-                q=subprocess.run([sys.executable,"wisp.py","--import-only","--",str(py),str(bad)],env=env,capture_output=True,text=True,timeout=15)
+                q=subprocess.run([sys.executable,"src/wisp.py","--import-only","--",str(py),str(bad)],env=env,capture_output=True,text=True,timeout=15)
                 assert q.returncode==1,q
                 result=json.loads(q.stdout);assert (result["added"],result["existing"],len(result["errors"]))==(0,1,1),result
-                q=subprocess.run([sys.executable,"wisp.py"],env=env,capture_output=True,text=True,timeout=15)
+                q=subprocess.run([sys.executable,"src/wisp.py"],env=env,capture_output=True,text=True,timeout=15)
                 assert q.returncode==0,q
                 with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as conn:
                     conn.connect(ipc.endpoint(data));ipc.send(conn,{"version":1,"paths":[str(py)],"focus":False,"execute":True})

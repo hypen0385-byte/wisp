@@ -1,9 +1,9 @@
 #!/bin/sh
 set -eu
-here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+here=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 dest="${XDG_DATA_HOME:-$HOME/.local/share}/wisp5-app"
 mkdir -p "$dest" "$HOME/.local/bin" "${XDG_DATA_HOME:-$HOME/.local/share}/applications"
-install -m 644 "$here/core.py" "$here/formats.py" "$here/pecheck.py" "$here/instance_ipc.py" "$here/wisp.py" "$here/README.md" "$here/LICENSE" "$here/wisp.svg" "$dest/"
+install -m 644 "$here/src/core.py" "$here/src/formats.py" "$here/src/pecheck.py" "$here/src/instance_ipc.py" "$here/src/wisp.py" "$here/README.md" "$here/LICENSE" "$here/src/wisp.svg" "$dest/"
 cat > "$HOME/.local/bin/wisp5" <<EOF
 #!/bin/sh
 exec /usr/bin/python3 "$dest/wisp.py" "\$@"

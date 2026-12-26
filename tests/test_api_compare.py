@@ -89,7 +89,7 @@ class ApiTests(unittest.TestCase):
     def test_cli_read_only(self):
         self.exe.write_bytes(import_fixture())
         env=dict(os.environ,WISP5_DATA=str(self.d/"library"))
-        q=subprocess.run([sys.executable,"wisp.py","--compare-engines",str(self.exe)],env=env,capture_output=True,text=True,timeout=10)
+        q=subprocess.run([sys.executable,"src/wisp.py","--compare-engines",str(self.exe)],env=env,capture_output=True,text=True,timeout=10)
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(json.loads(q.stdout)["observed_symbols"],4)
         self.assertFalse((self.d/"library").exists())

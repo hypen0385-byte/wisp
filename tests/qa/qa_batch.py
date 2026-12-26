@@ -8,7 +8,7 @@ with tempfile.TemporaryDirectory(prefix="wisp-batch-qa-") as tmp:
     src.write_text(f"open({str(marker)!r},'w').write('executed')")
     bad=d/"bad.exe";bad.write_text("not an exe")
     env=dict(os.environ,WISP5_DATA=str(d/"cli-library"),PYTHONDONTWRITEBYTECODE="1")
-    cmd=[sys.executable,"wisp.py","--import-only","--",str(src),str(src),str(bad)]
+    cmd=[sys.executable,"src/wisp.py","--import-only","--",str(src),str(src),str(bad)]
     result=subprocess.run(cmd,env=env,capture_output=True,text=True,timeout=20)
     assert result.returncode==1,result
     detail=json.loads(result.stdout);assert (detail["added"],detail["existing"],len(detail["errors"]))==(1,1,1),detail

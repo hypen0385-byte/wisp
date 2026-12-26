@@ -1,7 +1,7 @@
 # Wisp 5.7.3
 Independent Python/Tkinter reconstruction using the historical Wisp 4 requirements and legacy Wisp app metadata. The uploaded archive contained only the original binary, not Wisp 4 source. It is not a source-level patch.
 
-Run `python3 wisp.py`, or `./install.sh` for a per-user app menu entry. No sudo or background service. Software is registered without executing it. Launch with explicit confirmation. Wine and Winetricks are separately required; use System / Engine tab to diagnose.
+Run `python3 src/wisp.py`, or `./scripts/install.sh` for a per-user app menu entry. No sudo or background service. Software is registered without executing it. Launch with explicit confirmation. Wine and Winetricks are separately required; use System / Engine tab to diagnose.
 
 - PE header validation; EXE, MSI dispatch; x86/x64 detection; per-app default Wine prefix; custom installed Wine runner; old Wisp entries linked on opt-in (original untouched until you launch in its prefix).
 - GUI search, favorites, arguments, installed EXE selection, process monitoring, logs, diagnostic hints, confirmed Winetricks actions, WineD3D graphics switch, non-destructive removal, settings export and non-destructive restore of available executables. Restore creates new app entries, not a Wine prefix restore.
@@ -28,7 +28,7 @@ Run `python3 wisp.py`, or `./install.sh` for a per-user app menu entry. No sudo 
 - Wine environment repair copies system.reg, user.reg, userdef.reg (when present and bounded) to the Wisp registry-backups directory, then invokes the same Wine runner's wineboot --update after consent. This is a registry backup, not a complete prefix rollback. Close apps in the selected prefix first.
 - New prefixes and runtime downloads retain 2 GiB guard; installer mode in an already-existing prefix warns below 2 GiB and blocks below 512 MiB. Do not reinstall or change system Wine without approval.
 - Actual verification on Mint/Wine 9: 34 automated tests; GUI bounds; a self-generated PE web installer used WinHTTP to GET a fixed 8-byte payload from a localhost-only HTTP server, through the GUI launch route; exit 0, persisted run history; fresh RAM prefix backup + wineboot update exit 0. No public internet installer, game, TLS site, or third-party runtime download verified.
-- Optional local test: python3 -m qa.qa_web_installer (requires GNU as/objcopy; creates a disposable RAM prefix and binds localhost only; sufficient RAM needed). No external download.
+- Optional local test: python3 -m tests.qa.qa_web_installer (requires GNU as/objcopy; creates a disposable RAM prefix and binds localhost only; sufficient RAM needed). No external download.
 
 
 ## 5.4 Windows and game focus
