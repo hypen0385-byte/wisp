@@ -71,6 +71,13 @@ not full environment backups.
 
 `python3 -m unittest -q` runs the automated tests.
 `python3 wisp.py --ui-smoke` runs a GUI smoke check.
+Repository layout:
+- `tests/`: automated unit and regression tests.
+- `qa/`: GUI, IPC and optional Wine integration checks (run from the repository root,
+  for example `python3 -m qa.ui_qa`).
+- `docs/`: development history and verification notes.
+- `deb-build/`: Debian package metadata and desktop integration.
+
 Additional QA scripts use disposable fixtures; real Wine integration tests
 need an installed runner and sufficient available memory. Build a Debian
 package with `./build-deb.sh`. See [development history](docs/DEVELOPMENT.md)

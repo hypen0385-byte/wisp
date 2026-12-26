@@ -1,7 +1,7 @@
 import pathlib,tempfile,unittest,struct,json,subprocess,sys,os
 from unittest.mock import patch
 import pecheck,core
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 
 def import_fixture(bits=64,legacy=False):
     b=fixture(bits=bits,legacy_delay=legacy)

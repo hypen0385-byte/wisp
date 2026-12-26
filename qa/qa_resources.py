@@ -6,7 +6,7 @@ from Xlib import display,X
 from PIL import Image
 from wisp import App
 import core
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 with tempfile.TemporaryDirectory(prefix="wisp-resource-qa-") as tmp:
     d=pathlib.Path(tmp);p=d/"lost.exe";p.write_bytes(fixture());missing=core.new_app(p);p.unlink()
     q=d/"present.exe";q.write_bytes(fixture());present=core.new_app(q)

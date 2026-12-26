@@ -1,7 +1,7 @@
 import pathlib, subprocess, tempfile, unittest
 from unittest.mock import patch
 import core
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 
 class WindowsArgsTests(unittest.TestCase):
     def test_unquoted_windows_path_preserved(self):

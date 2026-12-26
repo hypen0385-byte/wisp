@@ -1,6 +1,6 @@
 import tempfile,pathlib,unittest
 import core
-from test_api_compare import import_fixture
+from tests.test_api_compare import import_fixture
 class ChainTests(unittest.TestCase):
     def test_opt_in_and_identity(self):
         with tempfile.TemporaryDirectory() as tmp:

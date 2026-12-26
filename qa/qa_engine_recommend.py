@@ -3,7 +3,7 @@ import pathlib,tempfile,tkinter as tk,time
 from tkinter import ttk
 from unittest.mock import patch
 import core
-from qa_dynamic import build
+from qa.qa_dynamic import build
 from wisp import App
 
 def children(w):

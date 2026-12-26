@@ -1,7 +1,7 @@
 import tempfile,pathlib,unittest,os
 from unittest.mock import patch
 import core
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 
 class DecisionTests(unittest.TestCase):
     def setUp(self):

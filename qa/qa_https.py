@@ -5,7 +5,7 @@ import os, pathlib, tempfile, subprocess, shutil, ssl, threading, http.server, t
 from unittest.mock import patch
 import core
 from wisp import App
-from qa_web_installer import build_fixture
+from qa.qa_web_installer import build_fixture
 P=pathlib.Path
 def main():
     avail=int(next(x.split()[1] for x in open("/proc/meminfo") if x.startswith("MemAvailable:")))*1024
@@ -58,7 +58,7 @@ def main():
             print("Actual HTTPS with untrusted test CA failed closed, no GET; Wisp TLS diagnosis: PASS",flush=True)
             # Positive test only: trust our just-generated loopback CA in this one
             # disposable RAM prefix. Wine certutil may be a stub; use CryptoAPI.
-            from qa_dynamic import build
+            from qa.qa_dynamic import build
             der=(data/"ca.cer").read_bytes();assert 0<len(der)<4096
             assert P(env["WINEPREFIX"]).is_relative_to(data) and data.is_relative_to(P("/dev/shm"))
             fixture=data/"qa-add-root.exe"

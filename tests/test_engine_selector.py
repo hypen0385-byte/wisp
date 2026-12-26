@@ -1,7 +1,7 @@
 import json,tempfile,pathlib,unittest,types
 from unittest.mock import patch
 import core
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 class EngineSelectorTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.d=pathlib.Path(self.tmp.name)

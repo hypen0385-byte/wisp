@@ -3,7 +3,7 @@ import pathlib,tempfile,sys,time,tkinter as tk
 from tkinter import ttk
 from unittest.mock import patch
 import core
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 from wisp import App
 
 def pump(root,check,timeout=7):

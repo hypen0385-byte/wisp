@@ -1,7 +1,7 @@
 """Actual static Wine export inspection through GUI; EXE is never executed."""
 import pathlib,tempfile,tkinter as tk,time
 from tkinter import ttk
-from qa_dynamic import build
+from qa.qa_dynamic import build
 from wisp import App
 import core,pecheck
 with tempfile.TemporaryDirectory(prefix="wisp-api-check-") as tmp:

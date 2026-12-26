@@ -1,6 +1,6 @@
 import pathlib,struct,tempfile,unittest
 import core
-from test_api_compare import import_fixture
+from tests.test_api_compare import import_fixture
 
 def shortcut(base,suffix="",wide=False):
     prefix=bytearray(76)

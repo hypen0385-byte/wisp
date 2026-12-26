@@ -28,7 +28,7 @@ Run `python3 wisp.py`, or `./install.sh` for a per-user app menu entry. No sudo 
 - Wine environment repair copies system.reg, user.reg, userdef.reg (when present and bounded) to the Wisp registry-backups directory, then invokes the same Wine runner's wineboot --update after consent. This is a registry backup, not a complete prefix rollback. Close apps in the selected prefix first.
 - New prefixes and runtime downloads retain 2 GiB guard; installer mode in an already-existing prefix warns below 2 GiB and blocks below 512 MiB. Do not reinstall or change system Wine without approval.
 - Actual verification on Mint/Wine 9: 34 automated tests; GUI bounds; a self-generated PE web installer used WinHTTP to GET a fixed 8-byte payload from a localhost-only HTTP server, through the GUI launch route; exit 0, persisted run history; fresh RAM prefix backup + wineboot update exit 0. No public internet installer, game, TLS site, or third-party runtime download verified.
-- Optional local test: python3 qa_web_installer.py (requires GNU as/objcopy; creates a disposable RAM prefix and binds localhost only; sufficient RAM needed). No external download.
+- Optional local test: python3 -m qa.qa_web_installer (requires GNU as/objcopy; creates a disposable RAM prefix and binds localhost only; sufficient RAM needed). No external download.
 
 
 ## 5.4 Windows and game focus

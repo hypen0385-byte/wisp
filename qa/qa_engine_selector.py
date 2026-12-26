@@ -2,7 +2,7 @@
 import os,pathlib,shutil,tempfile,time,subprocess,tkinter as tk
 from tkinter import ttk
 from unittest.mock import patch
-from qa_dynamic import build
+from qa.qa_dynamic import build
 import core
 from wisp import App
 def descendants(w):

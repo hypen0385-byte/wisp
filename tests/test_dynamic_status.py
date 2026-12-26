@@ -1,7 +1,7 @@
 import tempfile,pathlib,struct,unittest
 from unittest.mock import patch
 import core
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 class StatusTests(unittest.TestCase):
     def test_unknown_child_is_not_install_success(self):
         r=core.installer_result(0,"timeout")

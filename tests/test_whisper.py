@@ -1,6 +1,6 @@
 import pathlib,struct,tempfile,unittest
 import core,pecheck
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 
 def pad(b):return b+b"\0"*(-len(b)%4)
 def node(key,value=b"",typ=0,children=()):

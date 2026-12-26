@@ -1,7 +1,7 @@
 import tempfile,unittest,pathlib
 from unittest.mock import patch
 import core
-from test_api_compare import import_fixture
+from tests.test_api_compare import import_fixture
 
 class RuntimeApiTests(unittest.TestCase):
     def test_parser(self):

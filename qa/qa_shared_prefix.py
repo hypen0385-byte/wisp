@@ -2,7 +2,7 @@
 import sys, pathlib,tempfile, time, tkinter as tk
 from unittest.mock import patch
 import core
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 from wisp import App
 def pump(root,predicate,timeout=10):
     end=time.monotonic()+timeout

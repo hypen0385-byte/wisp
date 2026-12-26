@@ -4,7 +4,7 @@ from unittest.mock import patch
 from types import SimpleNamespace
 from wisp import App
 import core
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 with tempfile.TemporaryDirectory(prefix="wisp-library-qa-") as tmp:
     d=pathlib.Path(tmp)
     p=d/"test.exe";p.write_bytes(fixture())

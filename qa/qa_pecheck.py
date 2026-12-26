@@ -1,7 +1,7 @@
 """Actual GUI compatibility-report dialog; synthetic PE is not executed."""
 import pathlib,tempfile,tkinter as tk
-from test_pecheck import fixture
-from test_whisper import resource_fixture
+from tests.test_pecheck import fixture
+from tests.test_whisper import resource_fixture
 from wisp import App
 with tempfile.TemporaryDirectory(prefix="wisp-pecheck-qa-") as tmp:
     d=pathlib.Path(tmp);p=d/"offline.exe";p.write_bytes(fixture(managed=True))

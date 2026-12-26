@@ -1,7 +1,7 @@
 """Real two-process GUI/file-manager-style dispatch, entirely disposable data."""
 import os,pathlib,tempfile,time,subprocess,sys,json,socket
 import core,instance_ipc as ipc
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 
 def main():
     with tempfile.TemporaryDirectory(prefix="wisp-ipc-qa-") as tmp:

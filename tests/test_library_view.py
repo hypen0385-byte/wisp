@@ -1,6 +1,6 @@
 import unittest,tempfile,pathlib
 import core
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 class LibraryTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();d=pathlib.Path(self.tmp.name)

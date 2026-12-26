@@ -1,7 +1,7 @@
 import pathlib,tempfile,unittest
 from unittest.mock import patch
 import core
-from test_pecheck import fixture
+from tests.test_pecheck import fixture
 class ResourceTests(unittest.TestCase):
     def setUp(self):self.tmp=tempfile.TemporaryDirectory();self.d=pathlib.Path(self.tmp.name)
     def tearDown(self):self.tmp.cleanup()
