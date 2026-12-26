@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Wisp Launcher 1.0.0-beta.1
+Comment=Windows games and Linux package launcher
+Exec=wisp-launcher -- %F
+Icon=wisp-launcher
+Terminal=false
+Categories=Utility;
+MimeType=application/x-msdownload;application/vnd.microsoft.portable-executable;application/x-msi;application/vnd.debian.binary-package;application/vnd.appimage;application/x-iso9660-appimage;

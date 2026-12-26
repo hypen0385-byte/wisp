@@ -1,0 +1,12 @@
+Package: wisp-launcher
+Version: 1.0.0~beta.1
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: Wisp Project
+Depends: python3 (>= 3.10), python3-tk, xdg-utils
+Suggests: wine, winetricks, gamemode
+Description: Lightweight Windows game and Linux package launcher
+ Wisp integrates locally installed Wine and external game launchers,
+ inspects EXE, MSI and DEB packages, and provides a small GUI library.
+ External runtimes and individual app compatibility are not guaranteed.
