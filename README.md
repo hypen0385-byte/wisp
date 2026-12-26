@@ -19,7 +19,7 @@ and optional Winetricks are separate dependencies; they are not bundled.
 1. Download the Debian package and SHA256SUMS from Releases.
 2. Verify the package in the download directory with
    `sha256sum -c SHA256SUMS --ignore-missing`.
-3. Install via your package manager (e.g. `sudo apt install ./wisp-launcher_1.0.0~beta.1_all.deb`).
+3. Install via your package manager (e.g. `sudo apt install ./wisp-launcher_1.0.0.beta.1_all.deb`).
 4. Open Wisp Launcher from the applications menu or run `wisp-launcher`.
 5. Register an EXE, select an installed Wine runner, and explicitly approve execution.
 
